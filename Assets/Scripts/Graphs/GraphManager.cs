@@ -22,12 +22,25 @@ public class GraphManager : MonoBehaviour
     void Start()
     {
         //Si wayPoints tiene nodos definidos (prevenir estructura vacia)
-        //if (...) {
+        if (waypoints.Length > 0)
+        {
             //Iteramos para cada WP y lo guardamos en la estructura graph
+            foreach (GameObject wp in waypoints)
+            {
+                graph.AddNode(wp);
+            }
 
             //Iteramos para cada link y lo guardamos en la estructura graph
+            foreach (Link l in links)
+            {
+                graph.AddEdge(l.node1, l.node2);
 
-        //}
+                if (l.dir == Link.direction.BI)
+                {
+                    graph.AddEdge(l.node2, l.node1);
+                }
+            }
+        }
     }
 
     // Update is called once per frame
