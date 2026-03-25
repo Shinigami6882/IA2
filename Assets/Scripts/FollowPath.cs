@@ -33,7 +33,7 @@ public class FollowPath : MonoBehaviour
     currentWP = 0;
     currentNode = FindClosestWP();
 
-    GameObject heliWP = GameObject.Find("WP011"); 
+    GameObject heliWP = GameObject.Find("WP004"); 
     if (heliWP != null)
     {
         bool found = g.AStar(currentNode, heliWP);
@@ -47,7 +47,7 @@ public class FollowPath : MonoBehaviour
     currentWP = 0;
     currentNode = FindClosestWP();
 
-    GameObject ruinWP = GameObject.Find("WP006"); 
+    GameObject ruinWP = GameObject.Find("WP001"); 
     if (ruinWP != null)
     {
         bool found = g.AStar(currentNode, ruinWP);
